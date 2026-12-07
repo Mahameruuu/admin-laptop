@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-print]").forEach(e=>e.addEventListener("click",()=>window.print()));new URLSearchParams(window.location.search).get("print")==="1"&&window.addEventListener("load",()=>setTimeout(()=>window.print(),300));

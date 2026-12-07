@@ -1,0 +1,345 @@
+/*
+ * Tema TailwindAdmin (diambil dari template tem_tailwind/css/tailwind.css)
+ * + komponen form, tabel, badge, modal dari versi React (shadcn/ui).
+ */
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+@source '../../app';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url('../fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url('../fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; }
+
+@theme {
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow-md: 0 1px 4px rgba(133, 146, 173, 0.2);
+  --shadow-btn-shadow: 0 9px 17.5px rgba(0, 0, 0, 0.05);
+
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 7px;
+  --radius-tw: 12px;
+
+  --leading-21: 21px;
+
+  --gap-30: 30px;
+
+  --padding-15: 15px;
+  --padding-30: 30px;
+
+  --margin-30: 30px;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* custom colors */
+  --color-cyan-500: var(--primary);
+  --color-cyan-600: var(--primary);
+  --color-cyan-700: var(--primary);
+
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-dark: var(--dark);
+  --color-bodytext: var(--bodytext);
+  --color-lightprimary: var(--lightprimary);
+  --color-lightsecondary: var(--lightsecondary);
+  --color-lightsuccess: var(--lightsuccess);
+  --color-lighterror: var(--lighterror);
+  --color-lightinfo: var(--lightinfo);
+  --color-lightwarning: var(--lightwarning);
+  --color-primaryemphasis: var(--primary-emphasis);
+  --color-secondaryemphasis: var(--secondary-emphasis);
+  --color-warningemphasis: var(--warning-emphasis);
+  --color-erroremphasis: var(--error-emphasis);
+  --color-successemphasis: var(--success-emphasis);
+  --color-infoemphasis: var(--info-emphasis);
+}
+
+:root {
+  --radius: 10px;
+  --background: var(--white);
+  --foreground: var(--dark);
+  --card: var(--white);
+  --card-foreground: var(--link);
+  --popover: var(--white);
+  --popover-foreground: var(--link);
+  --primary: #5d87ff;
+  --primary-foreground: var(--white);
+  --secondary: #49beff;
+  --secondary-foreground: var(--white);
+  --muted: #f5f5f5;
+  --muted-foreground: #5a6a85bf;
+  --accent: var(--lightprimary);
+  --accent-foreground: var(--primary);
+  --destructive: var(--error);
+  --destructive-foreground: var(--white);
+  --border: #dfe5ef;
+  --input: #e5e7eb;
+  --ring: var(--lightprimary);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--error);
+  --sidebar: var(--white);
+  --sidebar-foreground: #2a3547;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--lightprimary);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: #a1a1a1;
+
+  /* CUSTOM COLORS */
+  --info: #8754ec;
+  --success: #13deb9;
+  --warning: #f6b51e;
+  --error: #ef4444;
+  --white: #ffffff;
+  --dark: #1c2536;
+  --bodytext: #5a6a85bf;
+
+  /* Light Variants */
+  --lightprimary: color-mix(in oklab, var(--primary) 12%, transparent);
+  --lightsecondary: color-mix(in oklab, var(--secondary) 12%, transparent);
+  --lightsuccess: color-mix(in oklab, var(--success) 12%, transparent);
+  --lightwarning: color-mix(in oklab, var(--warning) 12%, transparent);
+  --lighterror: color-mix(in oklab, var(--error) 12%, transparent);
+  --lightinfo: color-mix(in oklab, var(--info) 12%, transparent);
+
+  /* Emphasis Variants */
+  --primary-emphasis: color-mix(in oklab, var(--primary) 80%, black);
+  --secondary-emphasis: color-mix(in oklab, var(--secondary) 80%, black);
+  --success-emphasis: color-mix(in oklab, var(--success) 80%, black);
+  --warning-emphasis: color-mix(in oklab, var(--warning) 80%, black);
+  --error-emphasis: color-mix(in oklab, var(--error) 80%, black);
+  --info-emphasis: color-mix(in oklab, var(--info) 80%, black);
+}
+
+.dark {
+  --background: var(--dark);
+  --foreground: var(--white);
+  --card: var(--dark);
+  --card-foreground: var(--white);
+  --popover: #333f55;
+  --popover-foreground: var(--white);
+  --primary: #5d87ff;
+  --primary-foreground: var(--white);
+  --secondary: #49beff;
+  --secondary-foreground: var(--white);
+  --muted: #2a3851;
+  --muted-foreground: #7c8fac;
+  --accent: var(--accent);
+  --accent-foreground: var(--accent-foreground);
+  --destructive: var(--error);
+  --border: #333f55;
+  --input: var(--border);
+  --ring: var(--lightprimary);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--success);
+  --chart-4: var(--warning);
+  --chart-5: var(--error);
+  --sidebar: var(--dark);
+  --sidebar-foreground: #7c8fac;
+  --sidebar-primary: var(--sidebar-primary);
+  --sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --sidebar-accent: var(--sidebar-accent);
+  --sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --sidebar-border: var(--sidebar-border);
+  --sidebar-ring: var(--sidebar-ring);
+
+  /* CUSTOM COLORS */
+  --info: #8754ec;
+  --success: #13deb9;
+  --warning: #f6b51e;
+  --error: #ef4444;
+  --white: #ffffff;
+  --dark: #1c2536;
+  --bodytext: #5a6a85bf;
+
+  /* Light Variants */
+  --lightprimary: color-mix(in oklab, var(--primary) 20%, transparent);
+  --lightsecondary: color-mix(in oklab, var(--secondary) 20%, transparent);
+  --lightsuccess: color-mix(in oklab, var(--success) 20%, transparent);
+  --lightwarning: color-mix(in oklab, var(--warning) 20%, transparent);
+  --lighterror: color-mix(in oklab, var(--error) 20%, transparent);
+  --lightinfo: color-mix(in oklab, var(--info) 20%, transparent);
+
+  /* Emphasis Variants */
+  --primary-emphasis: color-mix(in oklab, var(--primary) 80%, black);
+  --secondary-emphasis: color-mix(in oklab, var(--secondary) 80%, black);
+  --success-emphasis: color-mix(in oklab, var(--success) 80%, black);
+  --warning-emphasis: color-mix(in oklab, var(--warning) 80%, black);
+  --error-emphasis: color-mix(in oklab, var(--error) 80%, black);
+  --info-emphasis: color-mix(in oklab, var(--info) 80%, black);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground text-sm overflow-x-hidden; }
+  h1, h2, h3, h4, h5, h6 { @apply text-foreground font-semibold; }
+  input::placeholder { @apply text-muted-foreground; }
+  button { @apply cursor-pointer; }
+  select option { @apply bg-background text-foreground; }
+  iconify-icon { display: inline-block; }
+}
+
+@utility card-title { @apply text-lg font-semibold text-foreground; }
+@utility border-ld { @apply border-border; }
+
+@layer components {
+  /* pengganti komponen CardBox di React */
+  .card-box { @apply bg-card text-card-foreground flex flex-col gap-6 rounded-lg border border-border p-6 w-full; }
+
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 h-9 text-sm font-medium text-white hover:bg-primaryemphasis; }
+  .btn-outline { @apply inline-flex items-center justify-center rounded-md border border-primary px-4 h-9 text-sm font-medium text-primary hover:bg-primary hover:text-white; }
+
+  /* menu kiri */
+  .sidebar-link { @apply flex items-center gap-3 rounded-md px-3 py-2.5 text-sidebar-foreground hover:bg-lightprimary hover:text-primary; }
+  .sidebar-link.active { @apply bg-primary text-white hover:bg-primary hover:text-white; }
+  .sidebar-sublink { @apply flex items-center gap-3 rounded-md ps-6 pe-3 py-2 text-sidebar-foreground hover:text-primary; }
+  .search-item { @apply block p-2 mb-1.5 rounded-md text-sm font-medium bg-input/30 hover:bg-primary/20 hover:text-primary; }
+
+  /* menu atas saat halaman di-scroll */
+  #header.is-sticky { @apply bg-white dark:bg-dark shadow-md; }
+}
+
+/* layout: konten bergeser 270px karena ada menu kiri (layar besar) */
+.page-wrapper { margin-left: 270px; transition: .2s ease-in; }
+@media screen and (max-width: 1279px) { .page-wrapper { margin-left: 0; } }
+
+/* scrollbar tipis di menu kiri */
+.sidebar-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+.apexcharts-tooltip { color: #fff; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 h-9 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap; }
+@utility alert { @apply flex items-start gap-3 rounded-lg px-4 py-3 text-sm; }
+
+/* ======================================================================
+   Komponen tambahan (meniru komponen React template: ui/input, ui/table,
+   ui/badge, ui/dialog, ui/tabs)
+   ====================================================================== */
+@layer components {
+  .btn-secondary { @apply btn bg-secondary text-white hover:bg-secondaryemphasis; }
+  .btn-success { @apply btn bg-success text-white hover:bg-successemphasis; }
+  .btn-danger { @apply btn bg-error text-white hover:bg-erroremphasis; }
+  .btn-light { @apply btn bg-lightprimary text-primary hover:bg-primary hover:text-white; }
+  .btn-ghost { @apply btn text-foreground hover:bg-muted; }
+  .btn-sm { @apply h-8 px-3 text-xs; }
+  .btn-icon { @apply inline-flex items-center justify-center size-8 rounded-full text-muted-foreground hover:bg-lightprimary hover:text-primary; }
+
+  .form-label { @apply block mb-2 text-sm font-medium text-foreground; }
+  .form-input { @apply flex h-10 w-full rounded-lg border border-border bg-transparent px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-60; }
+  .form-input.is-invalid { @apply border-error; }
+  textarea.form-input { @apply h-auto min-h-24; }
+  select.form-input { @apply pr-8; }
+  .form-input[readonly] { @apply bg-muted text-muted-foreground cursor-not-allowed focus:border-border; }
+  .form-error { @apply mt-1.5 text-xs text-error; }
+  .form-hint { @apply mt-1.5 text-xs text-muted-foreground; }
+
+  .table-wrap { @apply w-full overflow-x-auto; }
+  .table { @apply w-full text-sm caption-bottom; }
+  .table thead tr { @apply border-b border-border; }
+  .table th { @apply h-10 px-3 text-left align-middle font-semibold text-foreground whitespace-nowrap; }
+  .table td { @apply px-3 py-3 align-middle whitespace-nowrap text-foreground; }
+  .table tbody tr { @apply border-b border-border transition-colors hover:bg-muted/50; }
+  .table tbody tr:last-child { @apply border-b-0; }
+  .table .num { @apply text-right; }
+
+  .badge-primary { @apply badge bg-lightprimary text-primary; }
+  .badge-success { @apply badge bg-lightsuccess text-successemphasis dark:text-success; }
+  .badge-warning { @apply badge bg-lightwarning text-warningemphasis dark:text-warning; }
+  .badge-error { @apply badge bg-lighterror text-error; }
+  .badge-info { @apply badge bg-lightinfo text-info; }
+  .badge-muted { @apply badge bg-muted text-muted-foreground; }
+  .badge-simulasi { @apply badge bg-warning text-dark font-bold tracking-wide; }
+
+  .alert-success { @apply alert bg-lightsuccess text-successemphasis dark:text-success; }
+  .alert-error { @apply alert bg-lighterror text-error; }
+  .alert-warning { @apply alert bg-lightwarning text-warningemphasis dark:text-warning; }
+  .alert-info { @apply alert bg-lightprimary text-primary; }
+
+  .stat-icon { @apply flex size-12 shrink-0 items-center justify-center rounded-full; }
+
+  /* modal memakai elemen <dialog> bawaan browser */
+  .modal { @apply m-auto w-[calc(100%-2rem)] max-w-lg rounded-lg bg-white p-6 text-foreground shadow-lg dark:bg-dark border border-border; }
+  .modal::backdrop { background: rgb(0 0 0 / .6); }
+
+  .tabs { @apply inline-flex flex-wrap items-center gap-2 rounded-md bg-muted p-1; }
+  .tab { @apply inline-flex items-center gap-2 rounded-sm px-3 py-1.5 text-sm font-medium text-foreground transition-all hover:text-primary; }
+  .tab[aria-selected="true"] { @apply bg-primary text-white hover:text-white; }
+
+  .dl-row { @apply flex justify-between gap-4 py-2 border-b border-border last:border-b-0; }
+  .dl-row dt { @apply text-muted-foreground; }
+  .dl-row dd { @apply font-medium text-right; }
+}
+
+/* cetak laporan: sembunyikan menu */
+@media print {
+  #sidebar, #header, .no-print { display: none !important; }
+  .page-wrapper { margin-left: 0 !important; }
+  .card-box { border: 0; padding: 0; }
+  body { background: #fff; color: #000; }
+}

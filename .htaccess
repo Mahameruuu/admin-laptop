@@ -1,0 +1,45 @@
+# =====================================================================
+#  Dipakai jika folder project disalin langsung ke htdocs XAMPP
+#  (http://localhost/admin-laptop). Cara yang paling disarankan tetap:
+#  php artisan serve, atau VirtualHost yang DocumentRoot-nya ke public/.
+#
+#  - File sensitif (.env, composer.json, log, .sql, dll) tidak bisa dibuka.
+#  - Folder internal (app, config, vendor, storage, ...) tidak bisa dibuka.
+#  - File statis diambil dari public/, request lain ke index.php.
+# =====================================================================
+
+Options -Indexes
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|log|sql|lock|json|xml|md|sh|yml|yaml|ini|bak|dist|stub)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(artisan|composer\..*|package.*|phpunit\.xml|vite\.config\.js)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Folder internal Laravel tidak boleh diakses dari browser.
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|node_modules|scripts|docs)(/|$) - [F,L]
+
+    # index.php di folder ini sudah tujuan akhir, jangan diproses ulang.
+    RewriteRule ^index\.php$ - [L]
+
+    # Cari alamat dasar folder ini (misal /admin-laptop/).
+    RewriteCond $0#%{REQUEST_URI} ^([^#]*)#(.*)\1$
+    RewriteRule ^.*$ - [E=APP_BASE:%2]
+
+    # File statis yang ada di public/ (css, js, gambar, favicon).
+    RewriteCond %{DOCUMENT_ROOT}%{ENV:APP_BASE}public/$1 -f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Selain itu diproses Laravel.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

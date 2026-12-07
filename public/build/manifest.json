@@ -1,0 +1,40 @@
+{
+  "node_modules/apexcharts/dist/apexcharts.esm.js": {
+    "file": "assets/apexcharts.esm-7OPUy-6j.js",
+    "name": "apexcharts.esm",
+    "src": "node_modules/apexcharts/dist/apexcharts.esm.js",
+    "isDynamicEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-ctQFDu4E.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/dm-sans-latin-ext-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-ext-wght-normal-D1bw2c55.woff2",
+    "src": "resources/fonts/dm-sans-latin-ext-wght-normal.woff2"
+  },
+  "resources/fonts/dm-sans-latin-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-wght-normal-DeBecvsH.woff2",
+    "src": "resources/fonts/dm-sans-latin-wght-normal.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BpvXVfVq.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/apexcharts/dist/apexcharts.esm.js"
+    ]
+  },
+  "resources/js/receipt.js": {
+    "file": "assets/receipt-BWT8Xeuk.js",
+    "name": "receipt",
+    "src": "resources/js/receipt.js",
+    "isEntry": true
+  }
+}
